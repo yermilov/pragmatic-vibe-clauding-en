@@ -7,13 +7,14 @@ const SLIDE_ID = 'system-prompt';
 // Offline fallbacks: bundled snapshots of both prompts, used when the live fetch fails
 // (no network / blocked) so the slide still works on stage Wi-Fi.
 import claudeFallback from '../assets/cc-system-prompt.md?raw';
-// The `instructions_template` of gpt-6.1-sol (Codex's default model) from openai/codex
-// codex-rs/models-manager/models.json, snapshot 2026-11-04.
+// The `instructions_template` of gpt-6.3-astra (OpenAI's most capable model) from openai/codex
+// codex-rs/models-manager/models.json, snapshot 2026-12-22. Pinned on purpose: bump CODEX_MODEL
+// and this snapshot together when a newer model ships.
 import codexFallback from '../assets/codex-system-prompt.md?raw';
 
 const CLAUDE_URL = 'https://raw.githubusercontent.com/marckrenn/claude-code-changelog/refs/heads/main/cc-prompt.md';
 const CODEX_URL = 'https://raw.githubusercontent.com/openai/codex/main/codex-rs/models-manager/models.json';
-const CODEX_MODEL = 'gpt-6.1-sol';
+const CODEX_MODEL = 'gpt-6.3-astra';
 
 async function loadClaude(): Promise<string> {
   const res = await fetch(CLAUDE_URL);
@@ -198,7 +199,7 @@ export const SystemPromptSlide: SlideDefinition = {
   content: <SystemPromptContent />,
   notes:
     'Left: Claude Code (live from marckrenn/claude-code-changelog). Right: Codex — the '
-    + 'instructions_template of gpt-6.1-sol, live from openai/codex models.json. Both fall back to '
-    + 'bundled snapshots offline. Same scroll speed: Codex (~2.7× shorter) ends first and holds on '
+    + 'instructions_template of gpt-6.3-astra, live from openai/codex models.json. Both fall back to '
+    + 'bundled snapshots offline. Same scroll speed: Codex (~9× shorter live, ~3× offline) ends first and holds on '
     + '[END OF TRANSMISSION] while Claude keeps going.',
 };
