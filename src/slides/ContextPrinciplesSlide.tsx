@@ -71,7 +71,7 @@ const PRINCIPLES_UK: { color: ColorKey; content: React.ReactNode }[] = [
     color: 'orange',
     content: (
       <>
-        <Highlight color="orange">одна задача</Highlight> за <Highlight color="orange">одну сесію</Highlight>
+        краще <Highlight color="orange">одна сесія</Highlight> - <Highlight color="orange">одна задача</Highlight>, або хоча б один трек роботи
       </>
     ),
   },
@@ -114,7 +114,7 @@ const PRINCIPLES_EN: { color: ColorKey; content: React.ReactNode }[] = [
     color: 'orange',
     content: (
       <>
-        <Highlight color="orange">one task</Highlight> per <Highlight color="orange">one session</Highlight>
+        ideally <Highlight color="orange">one session</Highlight> - <Highlight color="orange">one task</Highlight>, or at least one track of work
       </>
     ),
   },
