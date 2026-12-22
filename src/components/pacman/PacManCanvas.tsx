@@ -47,8 +47,6 @@ export function PacManCanvas({ revealStage }: PacManCanvasProps) {
       width={CANVAS_W}
       height={CANVAS_H}
       style={{
-        width: '100%',
-        height: '100%',
         imageRendering: 'pixelated',
         borderRadius: 'var(--input-border-radius)',
         border: '1px solid var(--terminal-border)',

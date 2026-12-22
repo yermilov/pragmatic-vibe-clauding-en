@@ -3,8 +3,7 @@
  * and redrawn in this deck's terminal colours. Every length here is a CANVAS pixel: the stage
  * scales the whole drawing at once, so none of it follows the viewport.
  *   .ctx…     the context sheet and its writers (ctxScene.tsx, ctxPlay.tsx)
- *   .llm…     the next-token machine (NextTokenSlide.tsx)
- *   .machine… the self-learning machine (SelfLearningSlide.tsx) */
+ *   .llm…     the next-token machine (NextTokenSlide.tsx) */
 
 .scene-stage {
   position: relative;
@@ -12,6 +11,10 @@
   width: 100%;
   min-height: 0;
 }
+/* The title's frosted scrim reaches below the title and would blur the top edge of the drawing;
+   scenes have no artwork behind the title, so there is nothing for it to do here. */
+.slide:has(.scene-stage) h2.slide-title::before { display: none; }
+
 .scene-stage__canvas {
   position: absolute;
   left: 50%;
@@ -162,16 +165,26 @@
 .ctx__win {
   border-radius: 16px;
   background: var(--ctx-surface);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ctx-harness) 40%, transparent), var(--ctx-shadow);
+  box-shadow: var(--ctx-shadow);
   overflow: hidden;
   transition: box-shadow 0.3s var(--ease);
 }
 .ctx__win.is-lit {
   box-shadow:
-    inset 0 0 0 3px var(--ctx-harness),
     0 0 0 6px color-mix(in srgb, var(--ctx-harness) 16%, transparent),
     0 0 50px color-mix(in srgb, var(--ctx-harness) 30%, transparent);
 }
+/* the outline lies over the title bar, which would otherwise paint across it */
+.ctx__win::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ctx-harness) 40%, transparent);
+  transition: box-shadow 0.3s var(--ease);
+  pointer-events: none;
+}
+.ctx__win.is-lit::after { box-shadow: inset 0 0 0 3px var(--ctx-harness); }
 .ctx__winbar {
   display: flex;
   align-items: center;
@@ -332,58 +345,3 @@
 .llm__bubble { max-width: 85%; padding: 14px 22px; border-radius: 14px; color: var(--terminal-white); }
 .llm__bubble--user { align-self: flex-end; background: color-mix(in srgb, var(--terminal-blue) 24%, transparent); }
 .llm__bubble--bot { align-self: flex-start; background: var(--terminal-bg-elevated); border: 2px solid var(--terminal-border-bright); }
-
-/* ─── the self-learning machine ───────────────────────────────────────────
-   One SVG: the Jira board, the agent and the skills marketplace, joined by a ramp, a tube, a belt
-   and a spring. The token inks are custom properties because a slot's flash mixes them inline. */
-.machine__svg {
-  --machine-pull: var(--terminal-blue);
-  --machine-update: var(--terminal-orange);
-  --machine-add: var(--terminal-green);
-  --machine-surface: var(--terminal-bg-elevated);
-  --machine-line: var(--terminal-white-muted);
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  font-family: var(--font-mono);
-  font-size: var(--font-size-code);
-}
-.machine__frame { fill: var(--terminal-bg-secondary); stroke: var(--terminal-border-bright); stroke-width: 2; }
-.machine__label { font-weight: 700; fill: var(--terminal-green); }
-.machine__row { font-weight: 600; fill: var(--terminal-white-muted); }
-.machine__card { fill: var(--machine-surface); stroke: var(--terminal-blue); stroke-width: 3; }
-.machine__card--done { fill: color-mix(in srgb, var(--terminal-green) 22%, var(--machine-surface)); stroke: var(--terminal-green); }
-.machine__card--ghost { fill: none; stroke: var(--machine-line); stroke-dasharray: 10 8; }
-.machine__key { fill: var(--terminal-white); }
-.machine__key--ghost { fill: var(--machine-line); }
-.machine__log { fill: var(--terminal-bg); stroke: var(--terminal-cyan); stroke-width: 2.5; }
-.machine__logline { stroke: var(--terminal-cyan); stroke-width: 2.5; stroke-linecap: round; }
-.machine__ramp { stroke: var(--machine-line); stroke-width: 6; stroke-linecap: round; }
-.machine__belt { fill: var(--machine-surface); stroke: var(--machine-line); stroke-width: 2; }
-.machine__roller { fill: var(--machine-line); }
-.machine__spring { fill: none; stroke: var(--machine-line); stroke-width: 3; stroke-linejoin: round; }
-.machine__pipe { fill: none; stroke: color-mix(in srgb, var(--machine-line) 28%, var(--terminal-bg)); stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
-.machine__token--pull { fill: var(--machine-pull); }
-.machine__token--update { fill: var(--machine-update); }
-.machine__token--add { fill: var(--machine-add); }
-.machine__body { fill: var(--machine-surface); stroke: var(--terminal-orange); stroke-width: 4; }
-.machine__mouth { fill: var(--terminal-orange); }
-.machine__screen { fill: var(--terminal-bg); stroke: var(--terminal-border-bright); stroke-width: 2; }
-.machine__tty { fill: var(--terminal-white); }
-.machine__tty--claude { fill: var(--terminal-orange); }
-.machine__tty--dim { fill: var(--terminal-white-muted); }
-.machine__gear { fill: color-mix(in srgb, var(--terminal-orange) 30%, var(--machine-surface)); stroke: var(--terminal-orange); stroke-width: 3; stroke-linejoin: round; }
-.machine__hub { fill: var(--terminal-orange); }
-.machine__slot { stroke: var(--terminal-border-bright); stroke-width: 2; }
-.machine__slot--new { fill: none; stroke: var(--terminal-green); stroke-dasharray: 8 6; }
-/* user-information: the one skill every task reads, pinned on top */
-.machine__slot--special { stroke: var(--terminal-orange); stroke-width: 4; }
-.machine__skill { fill: var(--terminal-white); }
-.machine__skill--special { font-weight: 600; fill: var(--terminal-orange); }
-.machine__ver { fill: var(--terminal-white-muted); }
-.machine__mark text { font-size: var(--font-size-body); font-weight: 700; fill: var(--terminal-bg); }
-.machine__mark--ask circle { fill: var(--terminal-blue); }
-.machine__mark--done circle { fill: var(--terminal-green); }
-.machine__mark--more circle { fill: var(--terminal-orange); }

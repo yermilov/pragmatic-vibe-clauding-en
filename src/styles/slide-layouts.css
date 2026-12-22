@@ -2472,10 +2472,17 @@
 }
 
 .one-more-tip__game {
-  flex: 0 1 auto;
+  flex: 0 0 45%;
   height: 100%;
-  max-width: 45%;
-  aspect-ratio: 320 / 240;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+/* the largest 4:3 board that fits the box, whichever side runs out first */
+.one-more-tip__game canvas {
+  width: min(100cqw, 100cqh * 4 / 3);
+  aspect-ratio: 4 / 3;
 }
 
 @media (max-width: 900px), (max-height: 500px) {

@@ -72,7 +72,7 @@ export const OneMoreTipSlide: SlideDefinition = {
           </SlideItem>
         </div>
 
-        {/* Right column — the 4:3 Pac-Man canvas, sized from the row height */}
+        {/* Right column — the 4:3 Pac-Man canvas, as large as its column allows */}
         <div className="one-more-tip__game">
           <PacManCanvas revealStage={revealStage} />
         </div>

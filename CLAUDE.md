@@ -195,7 +195,7 @@ through **every** reveal and screenshot the last one. Overflow is measured acros
 
 Animated diagrams ported from the WAWTech deck (`loops-skills-artifacts-factory-en`): next-token,
 coding-agent, effort, mcp-scene, agents-md-scene, skill-discovery, skill-read-ref,
-skill-run-script, self-learning. One visual language: user blue, harness green, model orange, MCP
+skill-run-script. One visual language: user blue, harness green, model orange, MCP
 server cyan; the sheet in the middle is the context. They are drawn at a fixed size inside
 `SceneStage`, so check the smallest text on a phone-sized window. Text on the sheet stays English.
 `coding-agent` comes before `models` because `effort` reuses its picture.
