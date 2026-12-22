@@ -152,6 +152,24 @@
   flex-shrink: 0;
 }
 
+/* === STATUS MARKS === */
+/* ready (▸) and offline (⇣ 42% / ✓), beside the clock */
+.status-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--terminal-white-muted);
+}
+
+.status-marks__ready { opacity: 0.25; }
+.status-marks__ready.is-on { opacity: 1; color: var(--terminal-green); }
+.status-marks__offline.is-cached { opacity: 0.6; }
+
 /* === CODE BLOCK === */
 .code-block {
   text-align: left;

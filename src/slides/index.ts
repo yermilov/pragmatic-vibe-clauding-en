@@ -32,5 +32,13 @@ import { CodeSlopSlide } from './CodeSlopSlide';
 import { LifeAfterCommitSlide } from './LifeAfterCommitSlide';
 import { SkillsAuthoringSlide } from './SkillsAuthoringSlide';
 import { FinalSlide } from './FinalSlide';
+import { NextTokenSlide } from './NextTokenSlide';
+import { CodingAgentSlide } from './CodingAgentSlide';
+import { EffortSlide } from './EffortSlide';
+import { McpSceneSlide } from './McpSceneSlide';
+import { AgentsMdSceneSlide } from './AgentsMdSceneSlide';
+import { SkillDiscoverySlide } from './SkillDiscoverySlide';
+import { SkillReadRefSlide, SkillRunScriptSlide } from './SkillFilesSlide';
+import { SelfLearningSlide } from './SelfLearningSlide';
 
-export const slides = [TitleSlide, BioSlide, TimelineSlide, AgendaSlide, BillionDollarSlide, JuniorEngineerSlide, DisclaimerSlide, TheorySlide, ModelsSlide, ContextPrinciplesSlide, ContextSlide, SystemPromptSlide, McpSlide, ClaudeMdSlide, DialogueSlide, PromptsCommandsSubagentsSlide, WhatIsSkillSlide, TheoryCompleteSlide, InstallStatusLineSlide, VibeFlowStepsSlide, ContextAdviceSlide, LaunchSlide, WarcraftFunSlide, SkillCreationSlide, CodeSlopSlide, MarketplacesSlide, ...AfterCommitSlides, BreakOutOfCodingSlide, LifeAfterCommitSlide, ClaudeCodeSlide, UltimateExampleSlide, OneMoreTipSlide, SkillsAuthoringSlide, FinalSlide];
+export const slides = [TitleSlide, BioSlide, TimelineSlide, AgendaSlide, BillionDollarSlide, JuniorEngineerSlide, DisclaimerSlide, TheorySlide, NextTokenSlide, CodingAgentSlide, ModelsSlide, EffortSlide, ContextPrinciplesSlide, ContextSlide, SystemPromptSlide, McpSceneSlide, McpSlide, ClaudeMdSlide, AgentsMdSceneSlide, DialogueSlide, PromptsCommandsSubagentsSlide, WhatIsSkillSlide, SkillDiscoverySlide, SkillReadRefSlide, SkillRunScriptSlide, TheoryCompleteSlide, InstallStatusLineSlide, VibeFlowStepsSlide, ContextAdviceSlide, LaunchSlide, WarcraftFunSlide, SkillCreationSlide, CodeSlopSlide, MarketplacesSlide, ...AfterCommitSlides, BreakOutOfCodingSlide, LifeAfterCommitSlide, ClaudeCodeSlide, UltimateExampleSlide, OneMoreTipSlide, SkillsAuthoringSlide, SelfLearningSlide, FinalSlide];

@@ -8,6 +8,7 @@
     "dev": "vite",
     "check:async-slides": "bun run scripts/check-async-slides.ts",
     "lint:deck": "bun run scripts/deck-lint.ts",
+    "frames": "bun run scripts/frames.ts",
     "check": "bun run lint:deck && bun run check:async-slides && tsc --noEmit",
     "build": "bun run lint:deck && bun run check:async-slides && tsc && vite build",
     "preview": "vite preview",

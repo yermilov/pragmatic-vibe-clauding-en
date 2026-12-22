@@ -11,6 +11,8 @@ import { Timer } from './Timer';
 import { RotateHint } from './RotateHint';
 import { preloadSlideAssets } from '../utils/preloadAssets';
 import { exportRegistry } from './exportRegistry';
+import { useFrameSettled } from './frameSettled';
+import { StatusMarks } from './StatusMarks';
 
 declare global {
   interface Window {
@@ -107,6 +109,8 @@ export function Presentation({ slides, initialSlide = 0 }: PresentationProps) {
   }, [slides, goToSlide]);
 
   const { containerRef } = useTouchNavigation({ onNext: revealNext, onPrev: revealPrev });
+  // The ready mark: lit once the current step has finished playing.
+  const frameSettled = useFrameSettled(step, containerRef);
 
   // Track current input text for interactive slides
   const [inputText, setInputText] = useState('');
@@ -239,6 +243,7 @@ export function Presentation({ slides, initialSlide = 0 }: PresentationProps) {
             currentStep={step}
             totalSteps={totalSteps}
           />
+          <StatusMarks ready={frameSettled} />
           <TerminalInput
             onCommand={handleCommand}
             onInputChange={setInputText}

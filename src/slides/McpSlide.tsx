@@ -4,18 +4,12 @@ import { T, tr } from '../context/LanguageContext';
 import mcpToolCallFlow from '/mcp-tool-call-flow.png?url';
 import mcpContextPollution from '/mcp-context-pollution.png?url';
 
+// What MCP is comes from the scene before this one (McpSceneSlide); this slide is the opinion.
 // UA copy: the UA deck's McpSlide; the connectors aside is Yarik's wording (05.11.2026),
 // EN: own translation.
 const MCP_BULLETS_UK: React.ReactNode[] = [
   <>
-    <Code>MCP</Code> (Model Context Protocol) — стандарт інтеграції LLM з тулами
-  </>,
-  <>
-    <Code>tool</Code> — спосіб дозволити LLM виконувати дії, а не лише
-    генерувати текст
-  </>,
-  <>
-    але насправді MCP — доволі контроверсійна технологія, оскільки вона має багато проблем і обмежень
+    MCP — доволі контроверсійна технологія, оскільки вона має багато проблем і обмежень
   </>,
   <>
     для Claude Desktop чи ChatGPT альтернатив їй немає, а от для кодінг агентів варто завжди в першу чергу використовувати CLI
@@ -36,14 +30,7 @@ const MCP_BULLETS_UK: React.ReactNode[] = [
 
 const MCP_BULLETS_EN: React.ReactNode[] = [
   <>
-    <Code>MCP</Code> (Model Context Protocol) — the standard for integrating LLMs with tools
-  </>,
-  <>
-    <Code>tool</Code> — a way to let the LLM perform actions, not just
-    generate text
-  </>,
-  <>
-    but in reality MCP is a fairly controversial technology, since it has plenty of problems and limitations
+    MCP is a fairly controversial technology, since it has plenty of problems and limitations
   </>,
   <>
     for Claude Desktop or ChatGPT there's no alternative, but for coding agents you should always reach for the CLI first
@@ -66,7 +53,8 @@ export const McpSlide: SlideDefinition = {
   id: 'mcp',
   title: (
     <>
-      <span className="text-dim">&gt;</span> <T uk="що таке MCP?" en="what is MCP?" />
+      {/* UA: own translation */}
+      <span className="text-dim">&gt;</span> <T uk="чи потрібен вам MCP?" en="do you need MCP?" />
     </>
   ),
   maxRevealStages: MCP_BULLETS_EN.length,

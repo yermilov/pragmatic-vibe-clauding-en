@@ -75,6 +75,11 @@ is a sliding window, whose survivors move up a slot by design.
 - Keyframes that move something centred use the `translate` / `scale` properties, not
   `transform`, so they don't clobber the centring.
 
+- Explanation scenes are the exception to fluid sizing: a fixed canvas (`SceneStage`) scaled as a
+  whole, styled in `src/styles/scenes.css`. The four tiers are redefined as fixed sizes on
+  `.scene-stage__canvas` in `tokens.css`; still use only those. Build new ones from `ctxScene.tsx` /
+  `ctxPlay.tsx`.
+
 ## Validation
 
 1. `bun run check` — deck-lint + async-slide gate + typecheck

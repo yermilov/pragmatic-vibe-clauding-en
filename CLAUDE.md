@@ -37,6 +37,7 @@ bun run check    # deck-lint + async-slide gate + typecheck (what the pre-commit
 bun run lint:deck
 bun run build    # lint:deck → check:async-slides → tsc → vite build
 bun run preview
+bun run frames [filter]   # which #slide-N each slide occupies, e.g. `bun run frames mcp`
 bun run pdf      # 1920×1080 PDF of every slide at max reveal → dist/pragmatic-vibe-clauding-en.pdf
 ```
 
@@ -53,17 +54,24 @@ src/
 │   ├── Presentation.tsx     # timer, theme, progress, export API
 │   ├── Slide.tsx            # .slide wrapper; titled slides get .slide-title + .slide-body
 │   ├── SlideElements.tsx    # SlideItem, LevelItem, Reveal, revealWindow, Code, Quote, Emphasis, SlideLink, SectionHeader
+│   ├── SceneStage.tsx       # fixed-size canvas scaled to fit: explanation scenes only
+│   ├── ctxScene.tsx · ctxPlay.tsx  # the shared scene kit: context sheet, harness, model, beats
+│   ├── StatusMarks.tsx · frameSettled.ts  # ▸ ready and ✓ offline marks beside the clock
 │   ├── TerminalInput.tsx · Timer.tsx · SlideProgress.tsx · CodeBlock.tsx · exportRegistry.ts
 │   └── pacman/              # the Pac-Man easter egg engine
 ├── context/LanguageContext.tsx  # UA ↔ EN: tr(), <T>, ?lang=
 ├── hooks/useSlideNavigation.ts   # step-path navigation (utils/traversal.ts)
 ├── utils/traversal.ts       # deckPath(): the talk as one line of (slide, reveal) steps
 ├── utils/preloadAssets.ts   # warms every src/assets/** image, audio, mp4
+├── utils/offline.ts         # registers the service worker (production builds only)
+├── fonts/                   # self-hosted JetBrains Mono (refresh: bun run scripts/fetch-fonts.ts)
 ├── design-system/           # tokens.css · base.css · patterns.css · components.css
 ├── styles/slide-layouts.css # one block per slide
+├── styles/scenes.css        # the explanation scenes
 ├── assets/                  # auto-preloaded media (put later-slide media here)
 └── prompts/*.json           # prompts of generated images
 scripts/deck-lint.ts         # the design-system linter (from the deck-design-system skill)
+scripts/sw.template.js       # service worker source; vite.config.ts fills it into dist/sw.js
 .githooks/pre-commit         # runs `bun run check`
 ```
 
@@ -173,6 +181,24 @@ Ukrainian the alternate. `src/context/LanguageContext.tsx` gives `tr(lang, uk, e
 Per the deck-engine skill: `bun run check`, then `bun run dev`, open the slide in Chrome, step
 through **every** reveal and screenshot the last one. Overflow is measured across 1920×1080,
 1728×850, 1280×720, 1024×768 and landscape phones (915×412, 844×390, 667×375).
+
+## Offline mode and the marks beside the clock
+
+- The first visit to the live site downloads the whole build into a browser cache: `⇣ 42%` while
+  it runs, then `✓` — from there the talk needs no network. Before a talk, open the live deck once
+  and wait for `✓`. Not active in `bun run dev`.
+- The cache is named after this deck. Every deck shares the `yermilov.github.io` origin, so a copy
+  of `sw.template.js` in another deck needs its own `CACHE` name or the two delete each other's files.
+- `▸` lights up when everything the current step plays is over and the next click cuts nothing short.
+
+## Explanation scenes
+
+Animated diagrams ported from the WAWTech deck (`loops-skills-artifacts-factory-en`): next-token,
+coding-agent, effort, mcp-scene, agents-md-scene, skill-discovery, skill-read-ref,
+skill-run-script, self-learning. One visual language: user blue, harness green, model orange, MCP
+server cyan; the sheet in the middle is the context. They are drawn at a fixed size inside
+`SceneStage`, so check the smallest text on a phone-sized window. Text on the sheet stays English.
+`coding-agent` comes before `models` because `effort` reuses its picture.
 
 ## Image generation
 

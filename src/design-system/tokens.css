@@ -233,3 +233,13 @@
     --input-height: 2.75rem;
   }
 }
+
+/* === FIXED CANVAS (components/SceneStage.tsx) ===
+ * A scene is drawn in canvas pixels and scaled as one object, so inside it the same four tiers
+ * hold their 1920×1080 values instead of following the viewport (they would scale twice). */
+.scene-stage__canvas {
+  --font-size-hero: 6rem;
+  --font-size-heading: 5rem;
+  --font-size-body: 2rem;
+  --font-size-code: 1.5rem;
+}
