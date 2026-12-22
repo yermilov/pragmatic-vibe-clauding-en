@@ -2,7 +2,6 @@ import { TitleSlide } from './TitleSlide';
 import { BioSlide } from './BioSlide';
 import { TimelineSlide } from './TimelineSlide';
 import { AgendaSlide } from './AgendaSlide';
-import { BadWeekSlide } from './BadWeekSlide';
 import { BillionDollarSlide } from './BillionDollarSlide';
 import { JuniorEngineerSlide } from './JuniorEngineerSlide';
 import { DisclaimerSlide } from './DisclaimerSlide';
@@ -34,4 +33,4 @@ import { LifeAfterCommitSlide } from './LifeAfterCommitSlide';
 import { SkillsAuthoringSlide } from './SkillsAuthoringSlide';
 import { FinalSlide } from './FinalSlide';
 
-export const slides = [TitleSlide, BioSlide, TimelineSlide, AgendaSlide, BadWeekSlide, BillionDollarSlide, JuniorEngineerSlide, DisclaimerSlide, TheorySlide, ModelsSlide, ContextPrinciplesSlide, ContextSlide, SystemPromptSlide, McpSlide, ClaudeMdSlide, DialogueSlide, PromptsCommandsSubagentsSlide, WhatIsSkillSlide, TheoryCompleteSlide, InstallStatusLineSlide, VibeFlowStepsSlide, ContextAdviceSlide, LaunchSlide, WarcraftFunSlide, SkillCreationSlide, CodeSlopSlide, MarketplacesSlide, ...AfterCommitSlides, BreakOutOfCodingSlide, LifeAfterCommitSlide, ClaudeCodeSlide, UltimateExampleSlide, OneMoreTipSlide, SkillsAuthoringSlide, FinalSlide];
+export const slides = [TitleSlide, BioSlide, TimelineSlide, AgendaSlide, BillionDollarSlide, JuniorEngineerSlide, DisclaimerSlide, TheorySlide, ModelsSlide, ContextPrinciplesSlide, ContextSlide, SystemPromptSlide, McpSlide, ClaudeMdSlide, DialogueSlide, PromptsCommandsSubagentsSlide, WhatIsSkillSlide, TheoryCompleteSlide, InstallStatusLineSlide, VibeFlowStepsSlide, ContextAdviceSlide, LaunchSlide, WarcraftFunSlide, SkillCreationSlide, CodeSlopSlide, MarketplacesSlide, ...AfterCommitSlides, BreakOutOfCodingSlide, LifeAfterCommitSlide, ClaudeCodeSlide, UltimateExampleSlide, OneMoreTipSlide, SkillsAuthoringSlide, FinalSlide];

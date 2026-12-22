@@ -1261,59 +1261,6 @@
  * ============================================================================= */
 
 /* === BILLION-DOLLAR SLIDE (tweet + gif overlay) ============================ */
-/* ---- bad-week: alert-app cards scattered across the slide, blurred under the bullets ---- */
-.bad-week {
-  position: relative;
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
-  height: 100%;
-  min-height: 0;
-}
-
-.bad-week > * { grid-area: 1 / 1; }
-
-.bad-week__cards {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  container-type: size;
-  transition: filter 400ms cubic-bezier(0.19, 1, 0.22, 1);
-}
-
-.bad-week--blurred .bad-week__cards { filter: blur(14px) brightness(0.6); }
-
-/* Card width tracks the slot; the big fourth card is the one that must fit the height. */
-.bad-week__card {
-  --card-w: min(30cqw, 95cqh);
-  position: absolute;
-  width: var(--card-w);
-  height: auto;
-  /* the crops keep the app's square corners on black: round them back off */
-  border-radius: calc(var(--card-w) * 0.04);
-  box-shadow: 0 8px 32px color-mix(in srgb, var(--terminal-black) 45%, transparent);
-}
-
-.bad-week__card--1 { left: 2%;  top: 6%;  rotate: -4deg; }
-.bad-week__card--3 { left: 3%;  top: 68%; rotate: 3deg; }
-.bad-week__card--4 { left: 35%; top: 9%;  rotate: -1.5deg; }
-.bad-week__card--2 { left: 68%; top: 38%; rotate: 4deg; }
-
-.bad-week__bullets {
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-  max-width: min(100%, 1300px);
-  padding: var(--space-lg) var(--space-xl);
-  border-radius: var(--input-border-radius);
-  background: color-mix(in srgb, var(--terminal-bg) 82%, transparent);
-  text-align: left;
-  visibility: hidden;
-}
-
-.bad-week--blurred .bad-week__bullets { visibility: visible; }
-
 .overlay-slide {
   position: relative;
 }
