@@ -6,6 +6,9 @@
 `pragmatic-vibe-clauding-ua`), a terminal-themed React site with Claude Code-style command
 navigation. Hosted on GitHub Pages at https://yermilov.github.io/pragmatic-vibe-clauding-en
 
+It is one talk, delivered live from this site — not a reusable slide framework or template; the
+deck's code serves this talk only, and the Ukrainian original lives in its own repo.
+
 ## Skills — read these before touching the deck
 
 The deck follows the **presentation-dev** plugin. Load the one that matches the task:
@@ -33,6 +36,8 @@ bun run build    # lint:deck → check:async-slides → tsc → vite build
 bun run frames [filter]   # which #slide-N steps each slide occupies, e.g. `bun run frames mcp`
 bun run pdf      # 1920×1080 PDF of every slide at max reveal → dist/pragmatic-vibe-clauding-en.pdf
                  # LANG_DECK=uk bun run pdf → dist/pragmatic-vibe-clauding-en-uk.pdf
+                 # every build, so every `pdf` run too, empties dist/ first: copy a PDF out of
+                 # dist/ before you export the other language or build again
 ```
 
 **Deploying = pushing to `main`.** `.github/workflows/deploy.yml` builds and publishes the public
@@ -93,8 +98,9 @@ async gate); the `design-system` skill explains the tokens. What no check catche
 Every reveal is a step and detours are inlined (`src/utils/traversal.ts`; a detour target may
 itself detour, and several detours leaving one stage play back to back in the order listed).
 Adding a slide or a reveal shifts every later step id — say so when reporting a structural change.
-The input-box commands and keys live in `src/components/TerminalInput.tsx` and
-`src/hooks/useSlideNavigation.ts`; the talk length is `TALK_SECONDS` in `src/components/Timer.tsx`.
+The input-box commands and keys live in `src/components/Presentation.tsx` (language, theme),
+`src/components/TerminalInput.tsx` and `src/hooks/useSlideNavigation.ts`; the talk length
+is `TALK_SECONDS` in `src/components/Timer.tsx`.
 
 ## Two languages (UA ↔ EN)
 
@@ -123,8 +129,9 @@ English is the home language, Ukrainian the alternate (`src/context/LanguageCont
 The animated diagrams (next-token, coding-agent, effort, mcp-scene, agents-md-scene,
 skill-discovery, skill-read-ref, skill-run-script; kit in `src/components/ctxScene.tsx` and
 `ctxPlay.tsx`) share one visual language: user blue, harness green, model orange, MCP server cyan;
-the sheet in the middle is the context. `coding-agent` must come before `models` in the running
-order, because `effort` reuses its picture.
+the sheet in the middle is the context. In the running order keep `coding-agent` → `models` →
+`effort`, because the last beat of `models` introduces `effort`, which reuses the `coding-agent`
+picture.
 
 ## Offline mode
 

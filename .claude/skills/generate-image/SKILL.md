@@ -28,16 +28,18 @@ the same (or a tweaked) prompt.
    palette on dark `#0a0e14` with white `#e2e8f0`, orange `#f0883e`, and green
    `#7ee787`, and remember **all labels in the EN deck must be in English**.
 
-2. **Place the image in `public/`.** The shared skill delivers the file to the
+2. **Place the image** in `src/assets/` when a later slide needs it preloaded, else in
+   `public/`; one file, never a copy in both. The shared skill delivers the file to the
    browser's Downloads folder (or you can use its JS canvas-extraction download).
-   Move/copy it into `public/` with the final filename, e.g.:
+   Move/copy it there with the final filename, e.g.:
 
    ```bash
    cp ~/Downloads/output.png public/llm-theory-infographic.png
    ```
 
-   In slide components, import it with the `?url` suffix (required for GitHub Pages):
-   `import img from '/llm-theory-infographic.png?url';`
+   In slide components, import it (never a literal path, it 404s on GitHub Pages):
+   - from `public/`: `import img from '/llm-theory-infographic.png?url';`
+   - from `src/assets/`: `import img from '../assets/context-tools-gathering.png?url';`
 
 3. **Save the prompt to `src/prompts/<name>.json`** (same base name as the image).
    This is the key convention to preserve. The record format:
@@ -52,7 +54,7 @@ the same (or a tweaked) prompt.
    }
    ```
 
-   - `filename` — output image filename in `public/`
+   - `filename` — output image filename, without the directory
    - `prompt` — the exact prompt used (so the image can be regenerated)
    - `ratio` — aspect ratio (16:9, 4:3, 1:1, 4:5)
    - `timestamp` — ISO timestamp of generation
@@ -66,7 +68,8 @@ the same (or a tweaked) prompt.
 
 1. Read the existing `src/prompts/<name>.json` for the previous prompt.
 2. Tweak the prompt as needed (e.g. translate labels to English).
-3. Run the workflow above, overwrite `public/<name>` and update
+3. Run the workflow above, overwrite the file the slide imports (`grep -rn "<name>" src`
+   shows whether it is in `src/assets/` or `public/`) and update
    `src/prompts/<name>.json` with the new prompt and timestamp.
 
 ## Notes
