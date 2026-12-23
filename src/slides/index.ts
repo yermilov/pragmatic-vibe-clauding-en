@@ -1,6 +1,5 @@
 import { TitleSlide } from './TitleSlide';
 import { BioSlide } from './BioSlide';
-import { TimelineSlide } from './TimelineSlide';
 import { AgendaSlide } from './AgendaSlide';
 import { BillionDollarSlide } from './BillionDollarSlide';
 import { JuniorEngineerSlide } from './JuniorEngineerSlide';
@@ -40,4 +39,4 @@ import { AgentsMdSceneSlide } from './AgentsMdSceneSlide';
 import { SkillDiscoverySlide } from './SkillDiscoverySlide';
 import { SkillReadRefSlide, SkillRunScriptSlide } from './SkillFilesSlide';
 
-export const slides = [TitleSlide, BioSlide, TimelineSlide, AgendaSlide, BillionDollarSlide, JuniorEngineerSlide, DisclaimerSlide, TheorySlide, NextTokenSlide, CodingAgentSlide, ModelsSlide, EffortSlide, ContextPrinciplesSlide, ContextSlide, SystemPromptSlide, McpSceneSlide, McpSlide, ClaudeMdSlide, AgentsMdSceneSlide, DialogueSlide, PromptsCommandsSubagentsSlide, WhatIsSkillSlide, SkillDiscoverySlide, SkillReadRefSlide, SkillRunScriptSlide, TheoryCompleteSlide, InstallStatusLineSlide, VibeFlowStepsSlide, ContextAdviceSlide, LaunchSlide, WarcraftFunSlide, SkillCreationSlide, CodeSlopSlide, MarketplacesSlide, ...AfterCommitSlides, BreakOutOfCodingSlide, LifeAfterCommitSlide, ClaudeCodeSlide, UltimateExampleSlide, OneMoreTipSlide, SkillsAuthoringSlide, FinalSlide];
+export const slides = [TitleSlide, BioSlide, AgendaSlide, BillionDollarSlide, JuniorEngineerSlide, DisclaimerSlide, TheorySlide, NextTokenSlide, CodingAgentSlide, ModelsSlide, EffortSlide, ContextPrinciplesSlide, ContextSlide, SystemPromptSlide, McpSceneSlide, McpSlide, ClaudeMdSlide, AgentsMdSceneSlide, DialogueSlide, PromptsCommandsSubagentsSlide, WhatIsSkillSlide, SkillDiscoverySlide, SkillReadRefSlide, SkillRunScriptSlide, TheoryCompleteSlide, InstallStatusLineSlide, VibeFlowStepsSlide, ContextAdviceSlide, LaunchSlide, WarcraftFunSlide, SkillCreationSlide, CodeSlopSlide, MarketplacesSlide, ...AfterCommitSlides, BreakOutOfCodingSlide, LifeAfterCommitSlide, ClaudeCodeSlide, UltimateExampleSlide, OneMoreTipSlide, SkillsAuthoringSlide, FinalSlide];

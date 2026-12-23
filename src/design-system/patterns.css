@@ -355,8 +355,7 @@
   .level-item.is-unrevealed,
   .directive.is-unrevealed,
   .models-point.is-unrevealed,
-  .agenda-section.is-unrevealed,
-  .timeline-panel__list li.is-unrevealed {
+  .agenda-section.is-unrevealed {
     display: none;
   }
 
@@ -364,8 +363,7 @@
   .level-item:has(~ .level-item:not(.is-unrevealed)),
   .directive:has(~ .directive:not(.is-unrevealed)),
   .models-point:has(~ .models-point:not(.is-unrevealed)),
-  .agenda-section:has(~ .agenda-section:not(.is-unrevealed)),
-  .timeline-panel__list li:has(~ li:not(.is-unrevealed)) {
+  .agenda-section:has(~ .agenda-section:not(.is-unrevealed)) {
     display: none;
   }
 
